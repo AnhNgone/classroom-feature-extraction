@@ -1,0 +1,83 @@
+# PHASE 4: FEATURE EXTRACTION CONFIGURATION
+
+features:
+  # Acoustic features
+  mfcc:
+    enabled: true
+    n_mfcc: 13
+    n_fft: 2048
+    hop_length: 512
+    n_mels: 40
+    fmin: 0
+    fmax: 8000
+    delta: true # First derivative
+    delta_delta: true # Second derivative
+
+  mel_spectrogram:
+    enabled: true
+    n_fft: 2048
+    hop_length: 512
+    n_mels: 128
+    fmin: 0
+    fmax: 8000
+
+  spectral:
+    enabled: true
+    features:
+      - spectral_centroid
+      - spectral_bandwidth
+      - spectral_rolloff
+      - spectral_contrast
+      - zero_crossing_rate
+
+  # Prosodic features
+  prosodic:
+    enabled: true
+
+    pitch:
+      method: "pyin" # pyin, yin, crepe
+      fmin: 75 # Hz
+      fmax: 600 # Hz
+      frame_length: 2048
+
+    energy:
+      method: "rms" # rms, frame_energy
+      frame_length: 2048
+      hop_length: 512
+
+    rhythm:
+      tempo: true
+      beat_tracking: false
+
+  # Pause/silence features
+  pause_features:
+    enabled: true
+    features:
+      - num_pauses
+      - total_pause_duration
+      - avg_pause_duration
+      - max_pause_duration
+      - pause_rate
+      - speech_rate
+
+  # Statistical aggregation
+  statistics:
+    methods:
+      - mean
+      - std
+      - min
+      - max
+      - median
+      - q25 # 25th percentile
+      - q75 # 75th percentile
+
+  # NEW: Linguistic features
+  linguistic:
+    enabled: true
+    language: "auto" # auto | en | vi
+
+output:
+  format: "npy" # npy, csv, h5
+  save_raw_features: false # Save time-series features
+  save_aggregated: true # Save statistical summary
+  output_dir: "data/features"
