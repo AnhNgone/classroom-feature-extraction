@@ -1,87 +1,152 @@
 # classroom-feature-extraction
 
-Audio feature extraction: MFCC, prosodic, linguistic features
+Audio feature extraction: MFCC, prosodic, and linguistic features
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
-## 📋 Overview
+## ✨ Features
 
-**Part of the Classroom Emotion Recognition System**
-
-This module handles: MFCC features, Prosodic features, Pause statistics, Feature aggregation
+- MFCC features
+- Prosodic features (pitch, energy)
+- Pause statistics
+- Feature aggregation
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Quick Setup (5 minutes)
 
-### Installation
+### 1. Clone Repository
 
 ```bash
-# Clone repository
-git clone https://github.com/YOUR_USERNAME/classroom-feature-extraction.git
+git clone https://github.com/AnhNgone/classroom-feature-extraction.git
 cd classroom-feature-extraction
+```
 
-# Create virtual environment
+### 2. Create Virtual Environment
+
+```bash
+# Create venv
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# venv\Scripts\activate  # Windows
 
-# Install dependencies
+# Activate
+# Windows:
+venv\Scripts\activate
+# Linux/Mac:
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Usage
+### 4. Verify Installation
 
-See `scripts/` for executable scripts and `notebooks/` for interactive examples.
-
----
-
-## 📁 Structure
-
-```
-classroom-feature-extraction/
-│
-├── src/                    # Source code
-├── configs/                # Configuration files
-├── scripts/                # Executable scripts
-├── tests/                  # Unit tests
-├── notebooks/              # Jupyter notebooks (if any)
-├── requirements.txt        # Python dependencies
-└── README.md              # This file
+```bash
+python -c "import src; print('✅ Setup complete!')"
 ```
 
 ---
 
-## 🔗 Related Repositories
+## 📖 Usage
 
-This is part of the **Classroom Emotion Recognition System**:
+### Python API
 
-- [classroom-emotion-core](https://github.com/YOUR_USERNAME/classroom-emotion-core) - Main pipeline orchestration
-- [classroom-audio-preprocessing](https://github.com/YOUR_USERNAME/classroom-audio-preprocessing) - Audio preprocessing
-- [classroom-speaker-processing](https://github.com/YOUR_USERNAME/classroom-speaker-processing) - Speaker diarization
-- [classroom-feature-extraction](https://github.com/YOUR_USERNAME/classroom-feature-extraction) - Feature extraction
-- [classroom-emotion-models](https://github.com/YOUR_USERNAME/classroom-emotion-models) - Emotion models
+```python
+from src.extraction.extraction_pipeline import FeatureExtractionPipeline
+from src.utils.config import Config
+
+# Load config
+config = Config('configs/feature_config.yaml')
+
+# Create pipeline
+pipeline = FeatureExtractionPipeline(config)
+
+# Use pipeline
+result = pipeline.process(...)
+print(result)
+```
+
+### Command Line
+
+```bash
+python scripts/04_extract_features.py --help
+```
 
 ---
 
 ## 🧪 Testing
 
+### Quick Test
+
 ```bash
 # Run tests
-pytest tests/ -v
+pytest tests/test_feature_extraction.py -v
 
-# Run specific test
-pytest tests/test_*.py -v
+# With coverage
+pytest tests/ --cov=src --cov-report=html
+```
+
+### Manual Test
+
+```python
+# Test import
+from src.extraction.extraction_pipeline import FeatureExtractionPipeline
+print("✅ Import successful!")
 ```
 
 ---
 
-## 📚 Documentation
+## ⚙️ Configuration
 
-For detailed documentation, see the main project README and documentation folder.
+Edit `configs/feature_config.yaml` to customize parameters.
+
+See config file for detailed documentation.
+
+---
+
+## 🔗 Related Repositories
+
+Part of **Classroom Emotion Recognition System**:
+
+- [classroom-emotion-core](https://github.com/AnhNgone/classroom-emotion-core) - Pipeline orchestration
+- [classroom-audio-preprocessing](https://github.com/AnhNgone/classroom-audio-preprocessing) - Audio preprocessing
+- [classroom-speaker-processing](https://github.com/AnhNgone/classroom-speaker-processing) - Speaker diarization
+- [classroom-feature-extraction](https://github.com/AnhNgone/classroom-feature-extraction) - Feature extraction
+- [classroom-emotion-models](https://github.com/AnhNgone/classroom-emotion-models) - Emotion models
+
+---
+
+## 🛠️ Troubleshooting
+
+### Import Error
+
+```bash
+# Verify structure
+ls src/
+
+# Create __init__.py if missing
+touch src/__init__.py
+```
+
+### Module Not Found
+
+```bash
+# Reinstall dependencies
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+---
+
+## 📄 License
+
+MIT License - See LICENSE file for details
 
 ---
 
@@ -90,24 +155,11 @@ For detailed documentation, see the main project README and documentation folder
 Contributions welcome! Please:
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+2. Create feature branch: `git checkout -b feature/NewFeature`
+3. Commit changes: `git commit -m 'Add NewFeature'`
+4. Push to branch: `git push origin feature/NewFeature`
+5. Open Pull Request
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-## 🙏 Acknowledgments
-
-- Part of the Classroom Emotion Recognition System
-- Built with Python and open-source libraries
-
----
-
-**Replace `YOUR_USERNAME` with your actual GitHub username**
+**Need help?** Open an issue on GitHub!
